@@ -11,8 +11,8 @@ interface CardProps {
 
 const paddingMap = {
   none: '',
-  sm: 'p-3',
-  md: 'p-4 md:p-5',
+  sm: 'p-4',
+  md: 'p-5',
   lg: 'p-5 md:p-6',
 };
 
@@ -20,16 +20,12 @@ const Card: React.FC<CardProps> = ({
   children,
   className = '',
   hover = false,
-  glass = false,
   padding = 'md',
   onClick,
 }) => {
-  const base = glass
-    ? 'glass glass-noise glass-highlight rounded-2xl'
-    : 'glass-card glass-highlight rounded-2xl transition-all duration-200';
-
+  const base = 'bg-[var(--md-surface-container-low)] rounded-[28px] transition-all duration-200';
   const hoverClass = hover
-    ? 'card-lift-glass cursor-pointer'
+    ? 'cursor-pointer hover:bg-[var(--md-surface-container)] active:scale-[0.99]'
     : '';
 
   const Tag = onClick ? 'button' : 'div';

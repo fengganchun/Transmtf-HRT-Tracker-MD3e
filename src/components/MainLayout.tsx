@@ -162,28 +162,21 @@ const MainLayout: React.FC = () => {
 
     return (
         <div className="h-screen w-full overflow-x-hidden flex flex-col select-none font-sans"
-            style={{ background: 'var(--bg-secondary)', color: 'var(--text-primary)', overscrollBehaviorX: 'none' }}>
+            style={{ background: 'var(--md-surface)', color: 'var(--md-on-surface)', overscrollBehaviorX: 'none' }}>
 
-            {/* ── Desktop top bar ──
-                Three width tiers so the bar never overflows (the layout clips
-                horizontally, so an overflowing bar silently loses the add
-                button and avatar):
-                  md  (tablet portrait): logo only, compact nav, no clock
-                  lg  (tablet landscape / small laptop): full-size nav, side
-                      blocks get equal minimum widths so the nav sits centred
-                  xl  (desktop): + brand name and clock
-                English is the widest locale and sets these thresholds. */}
-            <header className="hidden md:flex shrink-0 items-center justify-between gap-3 px-4 lg:px-6 h-16 sticky top-0 z-20 glass"
+            {/* ── Desktop top bar (MD3 Surface Container) ── */}
+            <header className="hidden md:flex shrink-0 items-center justify-between gap-3 px-4 lg:px-6 h-16 sticky top-0 z-20 border-b"
                 style={{
-                    boxShadow: 'var(--shadow-sm)',
+                    background: 'var(--md-surface-container)',
+                    borderColor: 'var(--md-outline-variant)',
                 }}
             >
                 <div className="flex shrink-0 items-center gap-3 lg:min-w-[160px] xl:min-w-[220px]">
                     <div className="h-9 w-9 rounded-xl border overflow-hidden"
-                        style={{ borderColor: 'var(--border-primary)' }}>
+                        style={{ borderColor: 'var(--md-outline-variant)' }}>
                         <img src="/favicon.ico" alt="logo" className="h-full w-full object-cover" />
                     </div>
-                    <p className="hidden xl:block text-sm font-black tracking-tight whitespace-nowrap" style={{ color: 'var(--text-primary)' }}>Transmtf HRT Tracker</p>
+                    <p className="hidden xl:block text-sm font-bold tracking-tight whitespace-nowrap" style={{ color: 'var(--md-on-surface)' }}>Transmtf HRT Tracker</p>
                 </div>
 
                 <nav aria-label={t('nav.aria_primary')} className="flex shrink-0 items-center gap-1">
@@ -194,16 +187,16 @@ const MainLayout: React.FC = () => {
                                 key={id}
                                 onClick={() => handleViewChange(id)}
                                 aria-current={active ? 'page' : undefined}
-                                className={`flex items-center gap-1.5 lg:gap-2 px-2 lg:px-3 py-2 rounded-xl text-xs lg:text-sm font-semibold whitespace-nowrap btn-press-glass transition-all duration-200 ${
-                                    active
-                                        ? 'glass-btn-primary text-white'
-                                        : 'glass-btn hover:bg-[var(--glass-bg-default)]'
-                                }`}
-                                style={active ? {} : {
-                                    color: 'var(--text-secondary)',
+                                className="flex items-center gap-1.5 lg:gap-2 px-3 lg:px-4 h-10 rounded-full text-xs lg:text-sm font-medium whitespace-nowrap transition-all duration-200 active:scale-95"
+                                style={active ? {
+                                    background: 'var(--md-secondary-container)',
+                                    color: 'var(--md-on-secondary-container)',
+                                    fontWeight: 600,
+                                } : {
+                                    color: 'var(--md-on-surface-variant)',
                                 }}
                             >
-                                <Icon size={15} className="shrink-0" />
+                                <Icon size={17} className="shrink-0" />
                                 <span>{label}</span>
                             </button>
                         );
@@ -211,50 +204,45 @@ const MainLayout: React.FC = () => {
                 </nav>
 
                 <div className="flex shrink-0 items-center gap-2 lg:gap-3 lg:min-w-[160px] xl:min-w-[260px] justify-end">
-                    {/* F07: explicit PK computation status — a long history recomputes
-                        in a worker; without any indicator old values look final.
-                        The pill takes the clock's slot while computing so the
-                        bar keeps its width; below xl (no clock) it collapses to
-                        the bare pulsing dot. */}
                     {isComputing ? (
-                        <span className="flex items-center gap-1.5 rounded-full xl:border xl:border-[var(--accent-200)] xl:bg-[var(--accent-50)] xl:px-3 xl:py-1.5 text-xs font-semibold whitespace-nowrap"
-                            style={{ color: 'var(--accent-500)' }}
+                        <span className="flex items-center gap-1.5 rounded-full xl:px-3 xl:py-1.5 text-xs font-medium whitespace-nowrap"
+                            style={{ color: 'var(--md-primary)', background: 'var(--md-primary-container)' }}
                             title={t('common.computing') || '计算中…'}>
-                            <span className="inline-block h-2 w-2 rounded-full animate-pulse" style={{ background: 'var(--accent-500)' }} aria-hidden="true" />
+                            <span className="inline-block h-2 w-2 rounded-full animate-pulse" style={{ background: 'var(--md-primary)' }} aria-hidden="true" />
                             <span className="hidden xl:inline">{t('common.computing') || '计算中…'}</span>
                             <span className="sr-only xl:hidden">{t('common.computing') || '计算中…'}</span>
                         </span>
                     ) : (
-                        <div className="hidden xl:flex items-center gap-2 rounded-full glass-subtle px-3 py-1.5 text-xs font-semibold whitespace-nowrap"
-                            style={{
-                                color: 'var(--text-secondary)',
-                            }}>
+                        <div className="hidden xl:flex items-center gap-1.5 px-2 py-1 text-xs font-medium whitespace-nowrap"
+                            style={{ color: 'var(--md-on-surface-variant)' }}>
                             <span>{formatDate(currentTime, lang)}</span>
-                            <span style={{ color: 'var(--accent-300)' }}>·</span>
+                            <span>·</span>
                             <span className="font-mono">{formatTime(currentTime)}</span>
                         </div>
                     )}
                     <button
                         onClick={handleAddEvent}
-                        className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-bold text-white whitespace-nowrap glass-btn-primary btn-press-glass transition"
+                        className="flex items-center gap-2 rounded-full px-4 h-10 text-sm font-medium whitespace-nowrap transition-all duration-200 active:scale-95"
+                        style={{
+                            background: 'var(--md-primary)',
+                            color: 'var(--md-on-primary)',
+                        }}
                     >
-                        <Plus size={15} />
+                        <Plus size={16} />
                         <span>{t('btn.add')}</span>
                     </button>
                     <button
                         onClick={() => navigate('/profile')}
                         aria-label={t('nav.account') || 'Profile'}
-                        className="h-9 w-9 rounded-full border-2 overflow-hidden transition"
-                        style={{ borderColor: 'var(--border-primary)' }}
-                        onMouseEnter={(e) => e.currentTarget.style.borderColor = `var(--accent-400)`}
-                        onMouseLeave={(e) => e.currentTarget.style.borderColor = `var(--border-primary)`}
+                        className="h-9 w-9 rounded-full border overflow-hidden transition"
+                        style={{ borderColor: 'var(--md-outline-variant)' }}
                     >
                         {isAuthenticated && avatarUrl && !avatarError ? (
                             <img src={avatarUrl} alt="" aria-hidden="true" className="h-full w-full object-cover" onError={() => setAvatarError(true)} />
                         ) : (
                             <div className="flex h-full w-full items-center justify-center"
-                                style={{ background: 'var(--bg-card-hover)' }}>
-                                <User size={17} style={{ color: 'var(--text-tertiary)' }} aria-hidden="true" />
+                                style={{ background: 'var(--md-surface-container-high)' }}>
+                                <User size={17} style={{ color: 'var(--md-on-surface-variant)' }} aria-hidden="true" />
                             </div>
                         )}
                     </button>
@@ -265,7 +253,7 @@ const MainLayout: React.FC = () => {
             <main
                 ref={mainScrollRef}
                 className="flex-1 overflow-y-auto overflow-x-hidden"
-                style={{ background: 'var(--bg-secondary)', overscrollBehaviorX: 'none', touchAction: 'pan-y' }}
+                style={{ background: 'var(--md-surface)', overscrollBehaviorX: 'none', touchAction: 'pan-y' }}
             >
                 <div
                     key={location.pathname}
@@ -280,52 +268,62 @@ const MainLayout: React.FC = () => {
                         onEditLabResult: handleEditLabResult,
                         onClearLabResults: handleClearLabResults,
                     }} />
-                    {/* bottom padding so content isn't hidden behind the mobile nav */}
-                    <div className="h-24 md:h-4" />
+                    {/* bottom padding so content isn't hidden behind mobile nav + FAB */}
+                    <div className="h-36 md:h-6" />
                 </div>
             </main>
 
-            {/* ── Mobile bottom nav — Glass Pill ── */}
-            <nav aria-label={t('nav.aria_mobile')} className="fixed bottom-0 left-0 right-0 z-40 md:hidden px-3 pt-1 pb-3"
-                style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)', background: 'linear-gradient(to top, var(--bg-secondary) 75%, transparent)' }}>
-                <div
-                    className="rounded-3xl px-1.5 py-1.5 glass"
-                    style={{
-                        boxShadow: 'var(--shadow-md)',
-                    }}
+            {/* ── Mobile Extended FAB (Thumb-zone primary action) ── */}
+            {(currentView === 'home' || currentView === 'history' || currentView === 'lab') && (
+                <button
+                    type="button"
+                    onClick={currentView === 'lab' ? handleAddLabResult : handleAddEvent}
+                    className="fixed right-4 z-30 md:hidden md-fab h-14 px-5 flex items-center gap-2.5 text-sm font-medium"
+                    style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 92px)' }}
                 >
-                    <div className="grid grid-cols-5">
-                        {navItems.map(({ id, label, icon: Icon }) => {
-                            const active = currentView === id;
-                            return (
-                                <button
-                                    key={id}
-                                    onClick={() => handleViewChange(id)}
-                                    aria-current={active ? 'page' : undefined}
-                                    className={`relative flex flex-col items-center gap-0.5 py-2.5 px-1 rounded-2xl transition-all duration-200 btn-press-glass ${
-                                        active ? 'glass-btn' : ''
-                                    }`}
+                    <Plus size={20} strokeWidth={2.25} />
+                    <span>{currentView === 'lab' ? (t('lab.add_title') || t('btn.add')) : t('btn.add')}</span>
+                </button>
+            )}
+
+            {/* ── Mobile bottom nav — MD3 Navigation Bar ── */}
+            <nav aria-label={t('nav.aria_mobile')} className="fixed bottom-0 left-0 right-0 z-40 md:hidden border-t"
+                style={{
+                    background: 'var(--md-surface-container)',
+                    borderColor: 'var(--md-outline-variant)',
+                    paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+                }}>
+                <div className="grid grid-cols-5 px-2 pt-2.5 pb-2">
+                    {navItems.map(({ id, label, icon: Icon }) => {
+                        const active = currentView === id;
+                        return (
+                            <button
+                                key={id}
+                                onClick={() => handleViewChange(id)}
+                                aria-current={active ? 'page' : undefined}
+                                className="flex flex-col items-center justify-center gap-1 py-1 transition-all duration-200 active:scale-95"
+                            >
+                                <div
+                                    className="flex items-center justify-center w-16 h-8 rounded-full transition-all duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+                                    style={{
+                                        background: active ? 'var(--md-secondary-container)' : 'transparent',
+                                        color: active ? 'var(--md-on-secondary-container)' : 'var(--md-on-surface-variant)',
+                                    }}
                                 >
-                                    <Icon
-                                        size={22}
-                                        style={{
-                                            color: active ? 'var(--accent-500)' : 'var(--text-tertiary)',
-                                            transition: 'color 0.2s',
-                                        }}
-                                    />
-                                    <span
-                                        className="text-[10px] font-semibold leading-none"
-                                        style={{
-                                            color: active ? 'var(--accent-500)' : 'var(--text-tertiary)',
-                                            transition: 'color 0.2s',
-                                        }}
-                                    >
-                                        {label}
-                                    </span>
-                                </button>
-                            );
-                        })}
-                    </div>
+                                    <Icon size={20} strokeWidth={active ? 2.25 : 1.75} />
+                                </div>
+                                <span
+                                    className="text-[11px] leading-none text-center transition-colors"
+                                    style={{
+                                        color: active ? 'var(--md-on-surface)' : 'var(--md-on-surface-variant)',
+                                        fontWeight: active ? 700 : 500,
+                                    }}
+                                >
+                                    {label}
+                                </span>
+                            </button>
+                        );
+                    })}
                 </div>
             </nav>
 

@@ -20,6 +20,7 @@ import {
     Moon,
     Sun,
     Monitor,
+    ChevronRight,
 } from 'lucide-react';
 
 import { decryptData } from '../../logic';
@@ -469,7 +470,7 @@ const SettingsPage: React.FC = () => {
                                         <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{t('settings.theme.mode_desc')}</p>
                                     </div>
                                 </div>
-                                <div className="grid grid-cols-3 gap-1 rounded-xl p-1" style={{ background: 'var(--bg-secondary)' }} role="radiogroup" aria-label={t('settings.theme.mode')}>
+                                <div className="md-connected-group w-full" role="radiogroup" aria-label={t('settings.theme.mode')}>
                                     {THEME_MODE_OPTIONS.map(([mode, Icon, labelKey], index) => {
                                         const active = themeMode === mode;
                                         return (
@@ -478,21 +479,22 @@ const SettingsPage: React.FC = () => {
                                                 type="button"
                                                 role="radio"
                                                 aria-checked={active}
-                                                // A radio group is a single tab stop: only the checked
-                                                // option is reachable by Tab, arrows move within it.
+                                                data-selected={active}
                                                 tabIndex={active ? 0 : -1}
                                                 ref={(el) => { themeModeRefs.current[index] = el; }}
                                                 onClick={() => setThemeMode(mode)}
                                                 onKeyDown={(e) => handleThemeModeKeyDown(e, index)}
-                                                className="flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 text-sm font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-300)]"
+                                                className="md-connected-item flex-1 flex h-10 items-center justify-center gap-2 px-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
                                                 style={active ? {
-                                                    color: 'var(--accent-600)',
-                                                    background: 'var(--bg-card)',
-                                                    boxShadow: '0 1px 4px rgba(0,0,0,0.12)',
-                                                } : { color: 'var(--text-secondary)' }}
+                                                    background: 'var(--md-primary)',
+                                                    color: 'var(--md-on-primary)',
+                                                } : {
+                                                    background: 'var(--md-surface-container-highest)',
+                                                    color: 'var(--md-on-surface-variant)',
+                                                }}
                                             >
                                                 <Icon size={16} />
-                                                {t(labelKey)}
+                                                <span>{t(labelKey)}</span>
                                             </button>
                                         );
                                     })}
@@ -534,65 +536,75 @@ const SettingsPage: React.FC = () => {
 
                 {/* Data Section */}
                 <section className="space-y-2">
-                    <h2 className={sectionTitleClass} style={{ color: 'var(--text-tertiary)' }}>
+                    <h2 className={sectionTitleClass} style={{ color: 'var(--md-on-surface-variant)' }}>
                         {t('settings.group.data') || 'Data Management'}
                     </h2>
-                    <div className="overflow-hidden rounded-2xl glass-card divide-y divide-[var(--border-secondary)]">
+                    <div className="md-segmented-list">
                         <button
                             onClick={() => setIsImportModalOpen(true)}
-                            className="flex w-full items-center gap-3 px-4 py-4 text-left transition btn-press-glass"
-                            style={{ color: 'var(--text-primary)' }}
-                            onMouseEnter={e => e.currentTarget.style.background = 'var(--accent-50)'}
-                            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                            className="md-segmented-row flex w-full items-center gap-3.5 px-4 py-3.5 text-left"
+                            style={{ color: 'var(--md-on-surface)' }}
                         >
-                            <Upload className="text-teal-500" size={20} />
-                            <div>
-                                <p className="text-sm font-bold">{t('import.title')}</p>
-                                <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{t('drawer.import_hint')}</p>
+                            <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                                style={{ background: 'var(--md-secondary-container)', color: 'var(--md-on-secondary-container)' }}>
+                                <Upload size={18} />
                             </div>
+                            <div className="flex-1 min-w-0">
+                                <p className="text-[15px] font-medium">{t('import.title')}</p>
+                                <p className="text-xs truncate" style={{ color: 'var(--md-on-surface-variant)' }}>{t('drawer.import_hint')}</p>
+                            </div>
+                            <ChevronRight size={18} style={{ color: 'var(--md-on-surface-variant)' }} />
                         </button>
 
                         <button
                             onClick={handleExport}
-                            className="flex w-full items-center gap-3 px-4 py-4 text-left transition btn-press-glass"
-                            style={{ color: 'var(--text-primary)' }}
-                            onMouseEnter={e => e.currentTarget.style.background = 'var(--accent-50)'}
-                            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                            className="md-segmented-row flex w-full items-center gap-3.5 px-4 py-3.5 text-left"
+                            style={{ color: 'var(--md-on-surface)' }}
                         >
-                            <Download style={{ color: 'var(--accent-500)' }} size={20} />
-                            <div>
-                                <p className="text-sm font-bold">{t('export.title')}</p>
-                                <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{t('drawer.save_hint')}</p>
+                            <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                                style={{ background: 'var(--md-primary-container)', color: 'var(--md-on-primary-container)' }}>
+                                <Download size={18} />
                             </div>
+                            <div className="flex-1 min-w-0">
+                                <p className="text-[15px] font-medium">{lang === 'zh' ? '导出数据' : t('export.title')}</p>
+                                <p className="text-xs truncate" style={{ color: 'var(--md-on-surface-variant)' }}>{t('drawer.save_hint')}</p>
+                            </div>
+                            <ChevronRight size={18} style={{ color: 'var(--md-on-surface-variant)' }} />
                         </button>
 
                         <button
                             onClick={handleQuickExport}
-                            className="flex w-full items-center gap-3 px-4 py-4 text-left transition btn-press-glass"
-                            style={{ color: 'var(--text-primary)' }}
-                            onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-card-hover)'}
-                            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                            className="md-segmented-row flex w-full items-center gap-3.5 px-4 py-3.5 text-left"
+                            style={{ color: 'var(--md-on-surface)' }}
                         >
-                            <Copy className="text-blue-500" size={20} />
-                            <div>
-                                <p className="text-sm font-bold">{t('drawer.export_quick')}</p>
-                                <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{t('drawer.export_quick_hint')}</p>
+                            <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                                style={{ background: 'var(--md-secondary-container)', color: 'var(--md-on-secondary-container)' }}>
+                                <Copy size={18} />
                             </div>
+                            <div className="flex-1 min-w-0">
+                                <p className="text-[15px] font-medium">{t('drawer.export_quick')}</p>
+                                <p className="text-xs truncate" style={{ color: 'var(--md-on-surface-variant)' }}>{t('drawer.export_quick_hint')}</p>
+                            </div>
+                            <ChevronRight size={18} style={{ color: 'var(--md-on-surface-variant)' }} />
                         </button>
 
                         <button
                             onClick={handleClearAllEvents}
                             disabled={!events.length}
-                            className={`flex w-full items-center gap-3 px-4 py-4 text-left transition ${
-                                events.length ? 'btn-press-glass hover:bg-red-50 dark:hover:bg-red-950/30' : 'cursor-not-allowed opacity-60'
+                            className={`md-segmented-row flex w-full items-center gap-3.5 px-4 py-3.5 text-left ${
+                                events.length ? '' : 'cursor-not-allowed opacity-50'
                             }`}
-                            style={{ color: 'var(--text-primary)' }}
+                            style={{ color: 'var(--md-error)' }}
                         >
-                            <Trash2 className="text-red-500" size={20} />
-                            <div>
-                                <p className="text-sm font-bold">{t('drawer.clear')}</p>
-                                <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{t('drawer.clear_confirm')}</p>
+                            <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                                style={{ background: 'var(--md-error-container)', color: 'var(--md-on-error-container)' }}>
+                                <Trash2 size={18} />
                             </div>
+                            <div className="flex-1 min-w-0">
+                                <p className="text-[15px] font-medium">{t('drawer.clear')}</p>
+                                <p className="text-xs truncate" style={{ color: 'var(--md-on-surface-variant)' }}>{t('drawer.clear_confirm')}</p>
+                            </div>
+                            <ChevronRight size={18} style={{ color: 'var(--md-on-surface-variant)' }} />
                         </button>
                     </div>
                 </section>

@@ -13,32 +13,17 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const sizeClasses: Record<Size, string> = {
-  sm: 'px-3 py-1.5 text-xs font-semibold rounded-lg gap-1.5',
-  md: 'px-4 py-2.5 text-sm font-bold rounded-xl gap-2',
-  lg: 'px-5 py-3.5 text-base font-bold rounded-xl gap-2.5',
+  sm: 'h-9 px-4 text-xs font-medium rounded-full gap-1.5',
+  md: 'h-10 px-5 text-sm font-medium rounded-full gap-2',
+  lg: 'h-12 px-6 text-sm font-medium rounded-full gap-2',
 };
 
-const variantStyles: Record<Variant, { base: string; hover: string }> = {
-  primary: {
-    base: 'glass-btn-primary text-white',
-    hover: '',
-  },
-  secondary: {
-    base: 'glass-btn text-[var(--text-primary)]',
-    hover: '',
-  },
-  ghost: {
-    base: 'text-[var(--text-secondary)] bg-transparent',
-    hover: 'hover:bg-[var(--glass-bg-subtle)] hover:text-[var(--text-primary)]',
-  },
-  danger: {
-    base: 'bg-red-500/90 backdrop-blur-sm text-white border border-red-400/30',
-    hover: 'hover:bg-red-600 hover:shadow-md',
-  },
-  outline: {
-    base: 'glass-btn text-[var(--text-primary)]',
-    hover: '',
-  },
+const variantClasses: Record<Variant, string> = {
+  primary: 'bg-[var(--md-primary)] text-[var(--md-on-primary)] hover:brightness-105',
+  secondary: 'bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)] hover:brightness-95',
+  ghost: 'bg-transparent text-[var(--md-primary)] hover:bg-[var(--md-surface-container-high)]',
+  danger: 'bg-transparent border border-[var(--md-outline-variant)] text-[var(--md-error)] hover:bg-[var(--md-error-container)]/40',
+  outline: 'bg-transparent border border-[var(--md-outline-variant)] text-[var(--md-primary)] hover:bg-[var(--md-surface-container-high)]',
 };
 
 const Button: React.FC<ButtonProps> = ({
@@ -53,19 +38,16 @@ const Button: React.FC<ButtonProps> = ({
   className = '',
   ...rest
 }) => {
-  const vs = variantStyles[variant];
   const isDisabled = disabled || loading;
 
   return (
     <button
       className={[
-        'inline-flex items-center justify-center btn-press-glass transition-all duration-150',
+        'inline-flex items-center justify-center transition-all duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-[0.97]',
         sizeClasses[size],
-        vs.base,
-        !isDisabled ? vs.hover : '',
+        variantClasses[variant],
         fullWidth ? 'w-full' : '',
-        isDisabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer',
-        variant === 'outline' ? 'accent-border' : '',
+        isDisabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : 'cursor-pointer',
         className,
       ].filter(Boolean).join(' ')}
       disabled={isDisabled}

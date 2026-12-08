@@ -241,42 +241,54 @@ const Account: React.FC = () => {
         </div>
 
         <div className="space-y-2">
-          <h3 className="px-2 text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>
+          <h3 className="px-2 text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--md-on-surface-variant)' }}>
             {t('account.management') || 'Management'}
           </h3>
-          <div className="divide-y overflow-hidden rounded-2xl glass-card" style={{ borderColor: 'var(--border-secondary)' }}>
-            <Link to="/account/devices" className={managementLinkClass}>
-              <Smartphone size={20} style={{ color: 'var(--text-secondary)' }} />
-              <div className="flex-1">
-                <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{t('account.devices') || 'Devices'}</p>
-                <p className="text-xs" style={{ color: 'var(--text-tertiary)' }}>{t('account.devicesDesc') || 'Manage logged in devices'}</p>
+          <div className="md-segmented-list">
+            <Link to="/account/devices" className="md-segmented-row flex items-center gap-3.5 px-4 py-3.5">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                style={{ background: 'var(--md-secondary-container)', color: 'var(--md-on-secondary-container)' }}>
+                <Smartphone size={18} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-[15px] font-medium" style={{ color: 'var(--md-on-surface)' }}>{t('account.devices') || 'Devices'}</p>
+                <p className="text-xs truncate" style={{ color: 'var(--md-on-surface-variant)' }}>{t('account.devicesDesc') || 'Manage logged in devices'}</p>
               </div>
             </Link>
 
-            <Link to="/account/security" className={managementLinkClass}>
-              <Lock size={20} style={{ color: 'var(--text-secondary)' }} />
-              <div className="flex-1">
-                <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{t('account.securityPassword') || 'Security Password'}</p>
-                <p className="text-xs" style={{ color: 'var(--text-tertiary)' }}>{t('account.securityPasswordDesc') || 'Manage 6-digit PIN for data encryption'}</p>
+            <Link to="/account/security" className="md-segmented-row flex items-center gap-3.5 px-4 py-3.5">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                style={{ background: 'var(--md-secondary-container)', color: 'var(--md-on-secondary-container)' }}>
+                <Lock size={18} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-[15px] font-medium" style={{ color: 'var(--md-on-surface)' }}>{t('account.securityPassword') || 'Security Password'}</p>
+                <p className="text-xs truncate" style={{ color: 'var(--md-on-surface-variant)' }}>{t('account.securityPasswordDesc') || 'Manage 6-digit PIN for data encryption'}</p>
               </div>
             </Link>
 
-            <Link to="/account/oidc" className={managementLinkClass}>
-              <Link2 size={20} style={{ color: 'var(--text-secondary)' }} />
-              <div className="flex-1">
-                <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{t('account.oidc') || 'Transmtf Login'}</p>
-                <p className="text-xs" style={{ color: 'var(--text-tertiary)' }}>{t('account.oidcDesc') || 'Manage Transmtf identity and password'}</p>
+            <Link to="/account/oidc" className="md-segmented-row flex items-center gap-3.5 px-4 py-3.5">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                style={{ background: 'var(--md-secondary-container)', color: 'var(--md-on-secondary-container)' }}>
+                <Link2 size={18} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-[15px] font-medium" style={{ color: 'var(--md-on-surface)' }}>{t('account.oidc') || 'Transmtf Login'}</p>
+                <p className="text-xs truncate" style={{ color: 'var(--md-on-surface-variant)' }}>{t('account.oidcDesc') || 'Manage Transmtf identity and password'}</p>
               </div>
             </Link>
 
             <button
               onClick={() => setShowPasswordModal(true)}
-              className="flex w-full items-center gap-3 px-4 py-4 text-left transition hover:bg-[var(--bg-card-hover)]"
+              className="md-segmented-row flex w-full items-center gap-3.5 px-4 py-3.5 text-left"
             >
-              <Key size={20} style={{ color: 'var(--text-secondary)' }} />
-              <div className="flex-1">
-                <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{t('account.changePassword') || 'Change Password'}</p>
-                <p className="text-xs" style={{ color: 'var(--text-tertiary)' }}>{t('account.changePasswordDesc') || 'Update your login password'}</p>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                style={{ background: 'var(--md-secondary-container)', color: 'var(--md-on-secondary-container)' }}>
+                <Key size={18} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-[15px] font-medium" style={{ color: 'var(--md-on-surface)' }}>{t('account.changePassword') || 'Change Password'}</p>
+                <p className="text-xs truncate" style={{ color: 'var(--md-on-surface-variant)' }}>{t('account.changePasswordDesc') || 'Update your login password'}</p>
               </div>
             </button>
           </div>
@@ -284,8 +296,12 @@ const Account: React.FC = () => {
 
         <button
           onClick={handleLogout}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-3 font-medium text-red-600 transition hover:bg-red-50"
-          style={{ background: 'var(--bg-card)' }}
+          className="flex w-full items-center justify-center gap-2 rounded-full border px-4 h-12 font-medium transition hover:opacity-90 active:scale-[0.98]"
+          style={{
+            borderColor: 'var(--md-outline-variant)',
+            color: 'var(--md-error)',
+            background: 'transparent',
+          }}
         >
           <LogOut size={18} />
           {t('account.logout') || 'Logout'}

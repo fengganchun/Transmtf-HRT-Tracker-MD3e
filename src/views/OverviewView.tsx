@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useRef, useLayoutEffect } from 'react';
-import { Activity, Info, Camera, Syringe, Pill, Droplet, Sticker, Plus } from 'lucide-react';
+import { Activity, Info, Share2, Syringe, Pill, Droplet, Sticker } from 'lucide-react';
 import { useTranslation } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 import ResultChart from '../components/ResultChart';
@@ -417,79 +417,63 @@ const OverviewView: React.FC<OverviewViewProps> = ({
 
   return (
     <>
-      <header className="relative overflow-x-hidden px-3 md:px-8 pt-4 md:pt-6 pb-3 md:pb-4">
+      <header className="relative overflow-x-hidden px-4 md:px-8 pt-4 md:pt-6 pb-3 md:pb-4">
         {/* Hero + side cards. Phones stack everything; tablets (md) keep the
             hero full-width and lay the three side cards out in one row;
             from lg the side cards move into a right-hand column that
             matches the hero's height. */}
-        <div className="grid lg:grid-cols-3 gap-2.5 md:gap-4 lg:items-stretch">
-          {/* Main level card */}
-          <div className="lg:col-span-2 glass-card glass-highlight glass-accent rounded-2xl px-4 md:px-5 py-4 md:py-5 relative overflow-hidden"
+        <div className="grid lg:grid-cols-3 gap-3 md:gap-4 lg:items-stretch">
+          {/* Main level card — MD3 Expressive Primary Container Hero */}
+          <div className="lg:col-span-2 rounded-[28px] px-5 md:px-6 py-5 md:py-6 relative overflow-hidden"
             style={{
-              background: isDark
-                ? `linear-gradient(135deg, rgba(${hexToRgb(colors[500])},0.12), var(--bg-card))`
-                : `linear-gradient(135deg, rgba(${hexToRgb(colors[500])},0.06), var(--bg-card))`,
+              background: 'var(--md-primary-container)',
+              color: 'var(--md-on-primary-container)',
             }}>
-            <div className="flex items-start justify-between gap-1.5 mb-3">
-              {/* The pill stays a single line: the badge never wraps under
-                  the label, and the label ellipsises only when even an
-                  icon-only add button leaves too little room. The icon is
-                  the first thing to go — below 390px the English label plus
-                  badge only fits without it. */}
-              <h1 className="inline-flex min-w-0 items-center gap-2 whitespace-nowrap px-2.5 md:px-3 py-1 rounded-full text-[11px] md:text-xs font-semibold border"
-                style={{
-                  background: 'var(--bg-card)',
-                  color: 'var(--text-secondary)',
-                  borderColor: 'var(--border-primary)',
-                }}>
-                <Activity size={14} className="hidden min-[390px]:block shrink-0" style={{ color: 'var(--text-tertiary)' }} />
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="inline-flex min-w-0 items-center gap-2 whitespace-nowrap text-xs md:text-sm font-medium"
+                style={{ color: 'var(--md-on-primary-container)' }}>
+                <Activity size={16} className="shrink-0 opacity-80" />
                 <span className="truncate">{t('status.estimate')}</span>
                 {hasPersonalModel && (
-                  <span className="shrink-0 px-1.5 py-0.5 rounded-full text-[9px] font-bold"
-                    style={{
-                      background: 'var(--accent-50)',
-                      color: 'var(--accent-500)',
-                      border: `1px solid var(--accent-200)`,
-                    }}>
-                    {t('chart.personal_model')}
+                  <span className="shrink-0 text-[11px] font-bold opacity-85">
+                    · {t('chart.personal_model')}
                   </span>
                 )}
-              </h1>
+              </div>
               <button
                 type="button"
-                onClick={onAddEvent}
-                aria-label={t('btn.add')}
-                className="md:hidden shrink-0 inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-3 min-[360px]:px-3.5 text-xs font-bold text-white glass-btn-primary btn-press-glass transition"
+                onClick={() => setShareImageOpen(true)}
+                aria-label="Share as Image"
+                className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all active:scale-95"
+                style={{
+                  background: 'var(--md-surface-container-lowest)',
+                  color: 'var(--md-on-surface)',
+                }}
               >
-                <Plus size={15} aria-hidden="true" />
-                {/* The personal-model badge competes for this row; keep the button
-                    icon-only while the pill would not fit beside the labelled
-                    button in every locale (English is the widest: the pill with
-                    badge needs ~270px, the labelled button ~110px). */}
-                <span className={`hidden ${hasPersonalModel ? 'min-[450px]:inline' : 'min-[360px]:inline'}`}>{t('btn.add')}</span>
+                <Share2 size={18} aria-hidden="true" />
               </button>
             </div>
             <div className="grid grid-cols-2 gap-4">
               {/* E2 Display */}
               <div className="space-y-1">
-                <div className="text-[10px] md:text-xs font-bold uppercase tracking-wider"
-                  style={{ color: 'var(--accent-400)' }}>
+                <div className="text-[11px] md:text-xs font-bold uppercase tracking-wider opacity-80"
+                  style={{ color: 'var(--md-on-primary-container)' }}>
                   E2
                 </div>
                 <div className="flex items-end gap-2">
                   {currentLevel > 0 ? (
                     <>
-                      <span className="text-4xl md:text-5xl font-black tracking-tight"
-                        style={{ color: 'var(--accent-500)' }}>
-                        {personalCapped && <span style={{ color: 'var(--accent-300)' }}>≥ </span>}
+                      <span className="text-4xl md:text-5xl font-bold font-mono tracking-tight"
+                        style={{ color: 'var(--md-on-primary-container)' }}>
+                        {personalCapped && <span className="opacity-70">≥ </span>}
                         {formatHeadlineE2(currentLevel)}
                       </span>
-                      <span className="text-sm md:text-base font-bold mb-1"
-                        style={{ color: 'var(--accent-300)' }}>pg/mL</span>
+                      <span className="text-sm md:text-base font-medium mb-1 opacity-80"
+                        style={{ color: 'var(--md-on-primary-container)' }}>pg/mL</span>
                     </>
                   ) : (
-                    <span className="text-4xl md:text-5xl font-black tracking-tight"
-                      style={{ color: 'var(--text-tertiary)' }}>
+                    <span className="text-4xl md:text-5xl font-bold tracking-tight opacity-50"
+                      style={{ color: 'var(--md-on-primary-container)' }}>
                       --
                     </span>
                   )}
@@ -552,13 +536,9 @@ const OverviewView: React.FC<OverviewViewProps> = ({
                   </div>
                 )}
                 {currentStatus && (
-                  <div className="px-2.5 py-1 rounded-lg border flex items-center gap-1.5 mt-1 w-fit"
-                    style={{
-                      background: currentStatus.bg,
-                      borderColor: currentStatus.border,
-                    }}>
-                    <Info size={10} style={{ color: currentStatus.color }} />
-                    <span className="text-[9px] md:text-[10px] font-bold" style={{ color: currentStatus.color }}>
+                  <div className="flex items-center gap-1.5 mt-1.5 w-fit">
+                    <Info size={13} style={{ color: 'var(--md-on-primary-container)' }} className="opacity-80 shrink-0" />
+                    <span className="text-xs font-medium opacity-90" style={{ color: 'var(--md-on-primary-container)' }}>
                       {t(currentStatus.label)}
                     </span>
                   </div>
@@ -819,8 +799,8 @@ const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
       </header>
 
-      <main className="w-full overflow-x-hidden px-3 md:px-4 py-4 md:py-6 rounded-t-3xl"
-        style={{ background: 'var(--bg-card)', overscrollBehaviorX: 'none' }}>
+      <main className="w-full overflow-x-hidden px-4 md:px-8 pb-6"
+        style={{ background: 'var(--md-surface)', overscrollBehaviorX: 'none' }}>
         <ResultChart
           sim={simulation}
           events={events}

@@ -26,29 +26,24 @@ const ThemePicker: React.FC = () => {
               className={`
                 w-10 h-10 rounded-full flex items-center justify-center
                 transition-all duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)]
-                ${isActive
-                  ? 'ring-2 ring-offset-2 ring-offset-[var(--bg-card)] scale-110 shadow-md'
-                  : 'hover:scale-105 shadow-sm'
-                }
+                ${isActive ? 'scale-105' : 'hover:scale-105'}
               `}
               style={{
-                background: `linear-gradient(135deg, ${preset.colors[400]}, ${preset.colors[500]})`,
-                ...(isActive ? { ringColor: preset.colors[400] } : {}),
+                background: preset.md3.light.primary,
                 boxShadow: isActive
-                  ? `0 0 0 2px var(--bg-card), 0 0 0 4px ${preset.colors[400]}, 0 6px 16px ${preset.colors[300]}60`
+                  ? '0 0 0 2px var(--md-surface-container-low), 0 0 0 4px var(--md-on-surface)'
                   : undefined,
-                filter: isActive ? `drop-shadow(0 0 6px ${preset.colors[400]}80)` : undefined,
               }}
             >
               {isActive && (
-                <Check size={16} className="text-white" strokeWidth={3} />
+                <Check size={18} className="text-white" strokeWidth={2.75} />
               )}
             </div>
             <span
-              className={`
-                text-[10px] font-semibold transition-colors
-                ${isActive ? 'text-[var(--text-primary)]' : 'text-[var(--text-tertiary)] group-hover:text-[var(--text-secondary)]'}
-              `}
+              className="text-[11px] font-medium transition-colors"
+              style={{
+                color: isActive ? 'var(--md-on-surface)' : 'var(--md-on-surface-variant)',
+              }}
             >
               {t(`theme.${id}`)}
             </span>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FlaskConical, Plus, Brain, AlertTriangle, ChevronDown, ChevronUp, CheckCircle2, Cpu, Waves, Clock, History, Sparkles, Info } from 'lucide-react';
+import { FlaskConical, Plus, Brain, AlertTriangle, ChevronDown, ChevronUp, ChevronRight, CheckCircle2, Cpu, Waves, Clock, History, Sparkles, Info } from 'lucide-react';
 import { useTranslation } from '../contexts/LanguageContext';
 import { formatDate, formatTime } from '../utils/helpers';
 import { LabResult, PersonalModelState, EKFDiagnostics, CalibrationModel, CalibrationMode } from '../../logic';
@@ -78,8 +78,11 @@ const LearningPanel: React.FC<{
   const clrFactor = lastDiagnostics?.thetaK ?? (hasModel ? Math.exp(personalModel!.thetaMean[1]) : null);
 
   return (
-    <div className="mx-4 glass-card overflow-hidden"
-      style={{ borderColor: 'var(--accent-200)' }}>
+    <div className="mx-4 rounded-[28px] overflow-hidden"
+      style={{
+        background: 'var(--md-tertiary-container)',
+        color: 'var(--md-on-tertiary-container)',
+      }}>
       {/* Non-alarming notice: the EKF diagnostics below are an independent
           reference when a non-EKF calibration model is selected */}
       {isEkfsReference && (
@@ -301,22 +304,19 @@ const LabView: React.FC<LabViewProps> = ({
   return (
     <div className="relative space-y-5 pt-6 pb-8">
       <div className="px-4">
-        {/* Title and action share a row while they fit; on narrow phones the
-            button wraps below the title rather than breaking mid-word. */}
-        <div className="w-full p-4 glass-card flex flex-wrap items-center justify-between gap-x-3 gap-y-3">
-          <h2 className="text-xl font-semibold tracking-tight flex items-center gap-3 whitespace-nowrap"
-            style={{ color: 'var(--text-primary)' }}>
-            <FlaskConical size={22} className="shrink-0 text-teal-500" /> {t('lab.title')}
+        <div className="w-full py-1 flex items-center justify-between gap-3">
+          <h2 className="text-2xl font-bold tracking-tight" style={{ color: 'var(--md-on-surface)' }}>
+            {t('lab.title')}
           </h2>
-          <div className="ml-auto flex shrink-0 items-center gap-3">
-            <button
-              onClick={onAddLabResult}
-              className="inline-flex items-center justify-center gap-2 px-3.5 py-2 h-11 rounded-xl text-white text-sm font-bold whitespace-nowrap btn-press-glass transition glass-btn-primary"
-            >
-              <Plus size={16} />
-              <span>{t('lab.add_title')}</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onAddLabResult}
+            className="hidden md:inline-flex items-center justify-center gap-2 px-5 h-10 rounded-full text-sm font-medium whitespace-nowrap transition-all active:scale-95"
+            style={{ background: 'var(--md-primary)', color: 'var(--md-on-primary)' }}
+          >
+            <Plus size={16} />
+            <span>{t('lab.add_title')}</span>
+          </button>
         </div>
       </div>
 
@@ -459,55 +459,55 @@ const LabView: React.FC<LabViewProps> = ({
       </div>
 
       {labResults.length === 0 ? (
-        <div className="mx-4 text-center py-12 glass-card rounded-3xl border-dashed" style={{ color: 'var(--text-tertiary)' }}>
-          <p>{t('lab.empty')}</p>
+        <div className="mx-4 text-center py-12 rounded-[28px]" style={{ color: 'var(--md-on-surface-variant)', background: 'var(--md-surface-container-low)' }}>
+          <p className="text-sm">{t('lab.empty')}</p>
         </div>
       ) : (
-        <div className="mx-4 glass-card divide-y divide-[var(--border-secondary)] overflow-hidden">
+        <div className="mx-4 md-segmented-list">
           {labResults
             .slice()
             .sort((a, b) => b.timeH - a.timeH)
             .map(res => {
               const d = new Date(res.timeH * 3600000);
               return (
-                <div
+                <button
                   key={res.id}
-                  className="p-4 flex items-center gap-4 transition-all cursor-pointer group relative"
-                  style={{}}
-                  onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-card-hover)'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                  type="button"
                   onClick={() => onEditLabResult(res)}
+                  className="md-segmented-row w-full text-left px-4 py-3 flex items-center gap-3.5 cursor-pointer"
                 >
-                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style={{ background: 'var(--accent-50)', border: '1px solid var(--accent-100)' }}>
-                    <FlaskConical style={{ color: 'var(--accent-500)' }} size={18} />
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                    style={{ background: 'var(--md-primary-container)', color: 'var(--md-on-primary-container)' }}>
+                    <FlaskConical size={18} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-bold text-sm truncate" style={{ color: 'var(--text-primary)' }}>
-                        {res.concValue} {res.unit}
-                      </span>
-                      <span className="font-mono text-[11px] font-medium bg-[var(--bg-secondary)] px-2 py-1 rounded-md border border-[var(--border-secondary)]">
-                        {formatTime(d)}
-                      </span>
+                    <div className="font-bold text-[15px] truncate" style={{ color: 'var(--md-on-surface)' }}>
+                      {res.concValue} {res.unit}
                     </div>
-                    <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>
+                    <div className="text-xs truncate mt-0.5" style={{ color: 'var(--md-on-surface-variant)' }}>
                       {formatDate(d, lang)}
                     </div>
                   </div>
-                </div>
+                  <span className="font-mono text-xs shrink-0" style={{ color: 'var(--md-on-surface-variant)' }}>
+                    {formatTime(d)}
+                  </span>
+                  <ChevronRight size={18} className="shrink-0" style={{ color: 'var(--md-on-surface-variant)' }} />
+                </button>
               );
             })}
         </div>
       )}
 
-      <div className="mx-4 glass-card flex items-center justify-end px-4 py-3">
+      <div className="mx-4 flex items-center justify-end px-1">
         <button
+          type="button"
           onClick={onClearLabResults}
           disabled={!labResults.length}
-          className={`px-3 py-2 rounded-lg text-xs font-bold transition ${
-            labResults.length ? 'text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30' : 'cursor-not-allowed'
-          }`}
-          style={!labResults.length ? { color: 'var(--text-tertiary)' } : undefined}
+          className="px-4 h-9 rounded-full text-xs font-medium transition"
+          style={{
+            color: labResults.length ? 'var(--md-error)' : 'var(--md-outline)',
+            cursor: labResults.length ? 'pointer' : 'not-allowed',
+          }}
         >
           {t('lab.clear_all')}
         </button>

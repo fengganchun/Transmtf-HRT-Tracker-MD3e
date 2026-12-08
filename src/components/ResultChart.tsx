@@ -760,70 +760,85 @@ const ResultChart = ({ sim, events, labResults = [], simCI, baselineE2PGmL, nowH
         </div>
     );
 
+    const [activeDuration, setActiveDuration] = useState<7 | 30>(7);
     const hasPersonalModel = hasE2Personal;
 
     return (
-        <div className="glass-card rounded-2xl relative overflow-hidden flex flex-col">
-            {/* Title and zoom controls share one row while they fit; on
-                narrow phones (and in longer locales) the controls wrap onto
-                a second row instead of squeezing the title and the
-                personal-model badge into mid-word line breaks. */}
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 md:px-6 py-3 md:py-4 border-b border-[var(--border-secondary)]">
-                <h2 className="min-w-0 text-sm md:text-base font-semibold tracking-tight flex items-center gap-2 whitespace-nowrap" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif', color: 'var(--text-primary)' }}>
-                    <span className="shrink-0 inline-flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-xl bg-pink-50 dark:bg-pink-950/30 border border-pink-100 dark:border-pink-800/30">
-                        <Activity size={16} className="text-[#f6c4d7] md:w-5 md:h-5" />
-                    </span>
+        <div className="rounded-[28px] relative overflow-hidden flex flex-col"
+            style={{ background: 'var(--md-surface-container-low)' }}>
+            {/* Title and 7d / 30d Connected Button Group */}
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 md:px-6 py-4">
+                <h2 className="min-w-0 text-base font-bold tracking-tight flex items-center gap-2 whitespace-nowrap"
+                    style={{ color: 'var(--md-on-surface)' }}>
                     <span className="truncate">{t('chart.title')}</span>
                     {hasPersonalModel && (
-                        <span className="shrink-0 ml-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-rose-50 text-rose-500 border border-rose-100">
-                            {t('chart.personal_model')}
+                        <span className="shrink-0 text-[11px] font-medium" style={{ color: 'var(--md-primary)' }}>
+                            · {t('chart.personal_model')}
                         </span>
                     )}
                 </h2>
 
                 <div className="ml-auto flex shrink-0 items-center gap-2">
-                    <div className="flex bg-[var(--bg-secondary)] rounded-xl p-1 gap-1 border border-[var(--border-primary)]">
+                    <div className="md-connected-group">
                         <button
-                            onClick={() => zoomToDuration(30)}
-                            className="px-2.5 md:px-3 py-1.5 text-xs md:text-sm font-bold rounded-lg hover:bg-[var(--bg-card)] transition-all" style={{ color: 'var(--text-secondary)' }}>
-                            1M
+                            type="button"
+                            data-selected={activeDuration === 7}
+                            onClick={() => { setActiveDuration(7); zoomToDuration(7); }}
+                            className={`md-connected-item px-3.5 h-8 text-xs font-medium ${
+                                activeDuration === 7
+                                    ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)]'
+                                    : 'bg-[var(--md-surface-container-highest)] text-[var(--md-on-surface-variant)]'
+                            }`}>
+                            7d
                         </button>
                         <button
-                            onClick={() => zoomToDuration(7)}
-                            className="px-2.5 md:px-3 py-1.5 text-xs md:text-sm font-bold rounded-lg hover:bg-[var(--bg-card)] transition-all" style={{ color: 'var(--text-secondary)' }}>
-                            1W
-                        </button>
-                        <div className="w-px h-4 self-center mx-1" style={{ background: 'var(--border-primary)' }}></div>
-                        <button
-                            onClick={() => {
-                                zoomToDuration(7);
-                            }}
-                            className="p-1.5 rounded-lg hover:bg-[var(--bg-card)] transition-all" style={{ color: 'var(--text-secondary)' }}
-                        >
-                            <RotateCcw size={14} className="md:w-4 md:h-4" />
+                            type="button"
+                            data-selected={activeDuration === 30}
+                            onClick={() => { setActiveDuration(30); zoomToDuration(30); }}
+                            className={`md-connected-item px-3.5 h-8 text-xs font-medium ${
+                                activeDuration === 30
+                                    ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)]'
+                                    : 'bg-[var(--md-surface-container-highest)] text-[var(--md-on-surface-variant)]'
+                            }`}>
+                            30d
                         </button>
                     </div>
+                    <button
+                        type="button"
+                        onClick={() => { setActiveDuration(7); zoomToDuration(7); }}
+                        aria-label="Reset zoom"
+                        className="w-8 h-8 rounded-full flex items-center justify-center transition active:scale-95"
+                        style={{ background: 'var(--md-surface-container-high)', color: 'var(--md-on-surface-variant)' }}
+                    >
+                        <RotateCcw size={14} />
+                    </button>
                     {onShareImage && (
                         <button
+                            type="button"
                             onClick={onShareImage}
                             title="Share as Image"
                             aria-label="Share as Image"
-                            className="p-1.5 rounded-lg hover:bg-[var(--bg-card-hover)] transition-all"
-                            style={{ color: 'var(--text-secondary)' }}
+                            className="hidden md:flex w-8 h-8 rounded-full items-center justify-center transition active:scale-95"
+                            style={{ background: 'var(--md-surface-container-high)', color: 'var(--md-on-surface-variant)' }}
                         >
-                            <Camera size={16} className="md:w-[18px] md:h-[18px]" />
+                            <Camera size={15} />
                         </button>
                     )}
                 </div>
             </div>
 
-            <div className="h-[36vh] min-h-[200px] max-h-[420px] md:h-80 lg:h-96 w-full touch-none relative select-none px-2 pb-2">
+            <div className="h-[34vh] min-h-[210px] max-h-[420px] md:h-80 lg:h-96 w-full touch-none relative select-none px-3 pb-2">
+                <div className="w-full h-full rounded-2xl overflow-hidden border"
+                    style={{
+                        background: 'color-mix(in srgb, var(--md-primary-container) 36%, var(--md-surface-container-lowest))',
+                        borderColor: 'color-mix(in srgb, var(--md-primary) 18%, transparent)',
+                    }}>
                 <ResponsiveContainer width="100%" height="100%">
-                    <ComposedChart data={visibleData} margin={{ top: 28, right: 10, bottom: 0, left: 10 }}>
+                    <ComposedChart data={visibleData} margin={{ top: 24, right: 10, bottom: 4, left: 10 }}>
                         <defs>
                             <linearGradient id="colorConc" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="#f6c4d7" stopOpacity={0.18}/>
-                                <stop offset="95%" stopColor="#f6c4d7" stopOpacity={0}/>
+                                <stop offset="5%" stopColor="var(--md-primary)" stopOpacity={0.22}/>
+                                <stop offset="95%" stopColor="var(--md-primary)" stopOpacity={0}/>
                             </linearGradient>
                             <linearGradient id="colorPersonal" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="5%" stopColor="#f43f5e" stopOpacity={0.12}/>
@@ -856,11 +871,11 @@ const ResultChart = ({ sim, events, labResults = [], simCI, baselineE2PGmL, nowH
                             allowDataOverflow={false}
                             allowDecimals={false}
                             tickFormatter={formatAxisTick}
-                            tick={{fontSize: 10, fill: '#ec4899', fontWeight: 600}}
+                            tick={{fontSize: 10, fill: 'var(--md-primary)', fontWeight: 600}}
                             axisLine={false}
                             tickLine={false}
                             width={50}
-                            label={{ value: 'E2 (pg/mL)', angle: -90, position: 'left', offset: 0, style: { fontSize: 11, fill: '#ec4899', fontWeight: 700, textAnchor: 'middle' } }}
+                            label={{ value: 'E2 (pg/mL)', angle: -90, position: 'left', offset: 0, style: { fontSize: 11, fill: 'var(--md-primary)', fontWeight: 700, textAnchor: 'middle' } }}
                         />
                         {hasCPADoses && (
                         <YAxis
@@ -870,11 +885,11 @@ const ResultChart = ({ sim, events, labResults = [], simCI, baselineE2PGmL, nowH
                             domain={yAxisRight}
                             allowDataOverflow={false}
                             tickFormatter={formatAxisTick}
-                            tick={{fontSize: 10, fill: aaColor, fontWeight: 600}}
+                            tick={{fontSize: 10, fill: 'var(--md-tertiary)', fontWeight: 600}}
                             axisLine={false}
                             tickLine={false}
                             width={50}
-                            label={{ value: `${aaLabel} (${aaUnit})`, angle: 90, position: 'right', offset: 0, style: { fontSize: 11, fill: aaColor, fontWeight: 700, textAnchor: 'middle' } }}
+                            label={{ value: `${aaLabel} (${aaUnit})`, angle: 90, position: 'right', offset: 0, style: { fontSize: 11, fill: 'var(--md-tertiary)', fontWeight: 700, textAnchor: 'middle' } }}
                         />
                         )}
                         {/* Hidden right axis when no CPA data — Recharts requires at least one yAxisId="right" */}
@@ -1006,12 +1021,12 @@ const ResultChart = ({ sim, events, labResults = [], simCI, baselineE2PGmL, nowH
                             type="monotone"
                             dataKey="concE2"
                             yAxisId="left"
-                            stroke="#f6c4d7"
-                            strokeWidth={2.2}
+                            stroke="var(--md-primary)"
+                            strokeWidth={2.5}
                             fillOpacity={0.95}
                             fill="url(#colorConc)"
                             isAnimationActive={false}
-                            activeDot={{ r: 6, strokeWidth: 3, stroke: '#fff', fill: '#ec4899' }}
+                            activeDot={{ r: 6, strokeWidth: 3, stroke: '#fff', fill: 'var(--md-primary)' }}
                         />
                         {hasCPADoses && (
                         <Area
@@ -1019,12 +1034,13 @@ const ResultChart = ({ sim, events, labResults = [], simCI, baselineE2PGmL, nowH
                             type="monotone"
                             dataKey="concCPA"
                             yAxisId="right"
-                            stroke={aaColor}
-                            strokeWidth={2.2}
-                            fillOpacity={0.12}
-                            fill={aaColor}
+                            stroke="var(--md-tertiary)"
+                            strokeWidth={2}
+                            strokeDasharray="5 3"
+                            fillOpacity={0.10}
+                            fill="var(--md-tertiary)"
                             isAnimationActive={false}
-                            activeDot={{ r: 6, strokeWidth: 3, stroke: '#fff', fill: aaColor }}
+                            activeDot={{ r: 6, strokeWidth: 3, stroke: '#fff', fill: 'var(--md-tertiary)' }}
                         />
                         )}
 
@@ -1181,21 +1197,26 @@ const ResultChart = ({ sim, events, labResults = [], simCI, baselineE2PGmL, nowH
                         )}
                     </ComposedChart>
                 </ResponsiveContainer>
+                </div>
             </div>
-            {/* Overview mini-map with draggable handles */}
+            {/* Overview range selector with E2 sparkline (no dates) */}
             {overviewData.length > 1 && (
                 <div
                     className="px-3 pb-4 mt-1 touch-none select-none"
                     style={{ touchAction: 'none', overscrollBehavior: 'contain' }}
                     onTouchMoveCapture={(e) => e.preventDefault()}
                 >
-                    <div className="w-full h-16 bg-[var(--bg-secondary)] border border-[var(--border-secondary)] rounded-none shadow-inner overflow-hidden">
+                    <div className="w-full h-14 rounded-xl border overflow-hidden"
+                        style={{
+                            background: 'var(--md-surface-container-highest)',
+                            borderColor: 'var(--md-outline-variant)',
+                        }}>
                         <ResponsiveContainer width="100%" height="100%">
                             <AreaChart data={overviewData} margin={{ top: 6, right: 8, left: -6, bottom: 6 }}>
                                 <defs>
                                     <linearGradient id="overviewConc" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%" stopColor="#bfdbfe" stopOpacity={0.28}/>
-                                        <stop offset="95%" stopColor="#bfdbfe" stopOpacity={0}/>
+                                        <stop offset="5%" stopColor="var(--md-primary)" stopOpacity={0.28}/>
+                                        <stop offset="95%" stopColor="var(--md-primary)" stopOpacity={0}/>
                                     </linearGradient>
                                 </defs>
                                 <XAxis
@@ -1208,34 +1229,37 @@ const ResultChart = ({ sim, events, labResults = [], simCI, baselineE2PGmL, nowH
                                 <Area
                                     type="monotone"
                                     dataKey="concE2"
-                                    stroke="#bfdbfe"
-                                    strokeWidth={1.2}
+                                    stroke="var(--md-primary)"
+                                    strokeWidth={1.5}
                                     fill="url(#overviewConc)"
                                     isAnimationActive={false}
                                 />
                                 <Brush
                                     dataKey="time"
-                                    height={22}
-                                    stroke="#bfdbfe"
+                                    height={24}
+                                    stroke="var(--md-primary)"
                                     startIndex={brushRange.startIndex}
                                     endIndex={brushRange.endIndex}
                                     gap={10}
                                     travellerWidth={12}
-                                    tickFormatter={(ms) => formatDate(new Date(ms), lang)}
+                                    tickFormatter={() => ''}
                                     onChange={handleBrushChange}
                                 >
                                     <Area
                                         type="monotone"
                                         dataKey="concE2"
-                                        stroke="#93c5fd"
-                                        fill="#bfdbfe"
-                                        fillOpacity={0.15}
+                                        stroke="var(--md-primary)"
+                                        fill="var(--md-primary)"
+                                        fillOpacity={0.14}
                                         isAnimationActive={false}
                                     />
                                 </Brush>
                             </AreaChart>
                         </ResponsiveContainer>
                     </div>
+                    <p className="text-[11px] text-center mt-1.5" style={{ color: 'var(--md-on-surface-variant)' }}>
+                        拖动两侧手柄调整曲线显示范围
+                    </p>
                 </div>
             )}
         </div>
